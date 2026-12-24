@@ -10,6 +10,8 @@ source:
     - {{ cran_mirror }}/src/contrib/hts_{{ version }}.tar.gz
     - {{ cran_mirror }}/src/contrib/Archive/hts/hts_{{ version }}.tar.gz
   sha256: c9bd1712137fd2700a7337481ddcbdeb4691e48a53415b15145fae4e77b34413
+  patches:
+    - patches/0001-Use-Map-SparseMatrix.patch
 
 build:
   number: 2

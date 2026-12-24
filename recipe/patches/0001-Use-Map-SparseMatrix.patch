@@ -1,0 +1,28 @@
+From 8d44873b2c5ee48250b00c3add4193e28b3b4b20 Mon Sep 17 00:00:00 2001
+From: Michael Chirico <chiricom@google.com>
+Date: Fri, 11 Apr 2025 11:16:10 -0700
+Subject: [PATCH] Use Map<SparseMatrix<.>> over MappedSparseMatrix<.>
+
+---
+ src/cgm_RcppEigen.cpp | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/src/cgm_RcppEigen.cpp b/src/cgm_RcppEigen.cpp
+index 683d3ff..5422bb9 100644
+--- a/src/cgm_RcppEigen.cpp
++++ b/src/cgm_RcppEigen.cpp
+@@ -7,13 +7,12 @@ using namespace Eigen;
+ using namespace Rcpp;
+ 
+ using Eigen::SparseMatrix;
+-using Eigen::MappedSparseMatrix;
+ using Eigen::Map;
+ using Eigen::MatrixXd;
+ using Eigen::VectorXd;
+ using Rcpp::as;
+ using Eigen::ConjugateGradient;
+-typedef Eigen::MappedSparseMatrix<double> MSpMat;
++typedef Map<SparseMatrix<double>> MSpMat;
+ 
+ // [[Rcpp::depends(RcppEigen)]]
+ // [[Rcpp::export]]
